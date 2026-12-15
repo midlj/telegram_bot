@@ -1,11 +1,11 @@
 <p align="center">
   <span style="background: linear-gradient(135deg, #FF9933 0%, #FF512F 100%); color: #FFFFFF; font-weight: bold; font-size: 16px; padding: 7px 24px; border-radius: 20px; display: inline-block; box-shadow: 0 4px 12px rgba(255, 81, 47, 0.35); border: 1px solid #FF8008;">
-    🚩 Welcome to DreamXBotz 🚩
+    🚩 Welcome to Rocksonz 🚩
   </span>
 </p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,12,24&height=180&section=header&text=DreamXBotz%20Auto%20Filter&fontSize=40&fontAlignY=36&desc=High-Performance%20Telegram%20Media%20Indexing%20Bot&descAlignY=58&descAlign=50" width="100%" alt="Header Banner"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,12,24&height=180&section=header&text=Rocksonz%20Auto%20Filter&fontSize=40&fontAlignY=36&desc=High-Performance%20Telegram%20Media%20Indexing%20Bot&descAlignY=58&descAlign=50" width="100%" alt="Header Banner"/>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
     <img src="https://img.shields.io/badge/💬%20Support%20Group-Join-24A1DE?style=for-the-badge&logo=telegram&logoColor=white" alt="Support Group">
   </a>
   &nbsp;
-  <a href="https://t.me/dreamxbotz">
+  <a href="https://t.me/rocksonz">
     <img src="https://img.shields.io/badge/📢%20Updates-Channel-FF8800?style=for-the-badge&logo=telegram&logoColor=white" alt="Updates">
   </a>
 </p>
@@ -55,7 +55,7 @@
 ### 1. Local Run
 ```bash
 # Clone the repository
-git clone https://github.com/DreamXBotz/Auto_Filter_Bot.git
+git clone https://github.com/Rocksonz/Auto_Filter_Bot.git
 cd Auto_Filter_Bot
 
 # Install dependencies
@@ -128,7 +128,7 @@ docker run --env-file .env -p 8080:8080 auto-filter-bot
 - [⌯ ᴢɪsʜᴀɴ | ×͜× |](https://t.me/IM_JISSHU)
 - [⌯ ʙʜᴀʀᴀᴛʜ | ×͜× |](https://t.me/Bharath_boy)
 - [Support Group](https://t.me/Deendayal_Support_Group)
-- Thanks to the **DreamXBotz** community and all contributors who worked on the original project.
+- Thanks to the **Rocksonz** community and all contributors who worked on the original project.
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,12,24&height=100&section=footer" width="100%" alt="Footer Banner"/>

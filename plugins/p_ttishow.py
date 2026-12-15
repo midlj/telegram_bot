@@ -15,7 +15,7 @@ from bot import botStartTime
 
 logger = logging.getLogger(__name__)
 
-"""-----------------------------------------https://t.me/dreamxbotz--------------------------------------"""
+"""-----------------------------------------https://t.me/rocksonz--------------------------------------"""
 
 @Client.on_message(filters.new_chat_members & filters.group)
 async def save_group(client, message):
@@ -302,7 +302,7 @@ async def unban_a_user(client, message):
     
 @Client.on_message(filters.command('users') & filters.user(ADMINS))
 async def list_users(client, message):
-    dreamxbotz = await message.reply('Getting List Of Users')
+    rocksonz = await message.reply('Getting List Of Users')
     users = await db.get_all_users()
     out = "Users Saved In DB Are:\n\n"
     async for user in users:
@@ -311,7 +311,7 @@ async def list_users(client, message):
             out += '( Banned User )'
         out += '\n'
     try:
-        await dreamxbotz.edit_text(out)
+        await rocksonz.edit_text(out)
     except MessageTooLong:
         with open('users.txt', 'w+', encoding='utf-8') as outfile:
             outfile.write(out)
@@ -319,7 +319,7 @@ async def list_users(client, message):
 
 @Client.on_message(filters.command('chats') & filters.user(ADMINS))
 async def list_chats(client, message):
-    dreamxbotz = await message.reply('Getting List Of chats')
+    rocksonz = await message.reply('Getting List Of chats')
     chats = await db.get_all_chats()
     out = "Chats Saved In DB Are:\n\n"
     async for chat in chats:
@@ -328,7 +328,7 @@ async def list_chats(client, message):
             out += '( Disabled Chat )'
         out += '\n'
     try:
-        await dreamxbotz.edit_text(out)
+        await rocksonz.edit_text(out)
     except MessageTooLong:
         with open('chats.txt', 'w+', encoding='utf-8') as outfile:
             outfile.write(out)

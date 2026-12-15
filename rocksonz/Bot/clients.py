@@ -2,13 +2,13 @@ import asyncio
 import logging
 from info import API_ID, API_HASH, SLEEP_THRESHOLD
 from pyrogram import Client
-from dreamxbotz.util.config_parser import TokenParser
-from . import multi_clients, work_loads, dreamxbotz
+from rocksonz.util.config_parser import TokenParser
+from . import multi_clients, work_loads, rocksonz
 
 logger = logging.getLogger(__name__)
 
 async def initialize_clients():
-    multi_clients[0] = dreamxbotz
+    multi_clients[0] = rocksonz
     work_loads[0] = 0
     all_tokens = TokenParser().parse_from_env()
     if not all_tokens:

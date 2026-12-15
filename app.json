@@ -1,5 +1,5 @@
 {
-  "name": "DreamxBotz Auto Filter Bot",
+  "name": "Rocksonz Auto Filter Bot",
   "description": "Telegram auto-filter bot for indexing channel files and searching them quickly.",
   "stack": "container",
   "keywords": [
@@ -13,8 +13,8 @@
     "index",
     "inline"
   ],
-  "website": "https://github.com/DreamXBotz/Auto_Filter_Bot.git",
-  "repository": "https://github.com/DreamXBotz/Auto_Filter_Bot.git",
+  "website": "https://github.com/Rocksonz/Auto_Filter_Bot.git",
+  "repository": "https://github.com/Rocksonz/Auto_Filter_Bot.git",
   "env": {
     "BOT_TOKEN": {
       "description": "Telegram bot token from BotFather.",

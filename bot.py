@@ -15,9 +15,9 @@ from info import MULTIPLE_DB, ON_HEROKU, LOG_STR, LOG_CHANNEL, PORT, TIMEZONE, T
 from utils import temp
 from Script import script
 from plugins import web_server, check_expired_premium, keep_alive
-from dreamxbotz.Bot import dreamxbotz
-from dreamxbotz.util.keepalive import ping_server
-from dreamxbotz.Bot.clients import initialize_clients
+from rocksonz.Bot import rocksonz
+from rocksonz.util.keepalive import ping_server
+from rocksonz.Bot.clients import initialize_clients
 from PIL import Image
 
 Image.MAX_IMAGE_PIXELS = 500_000_000
@@ -52,12 +52,12 @@ def get_plugins_names(plugins_dir="plugins"):
         if file.name != "__init__.py"
     ]
 
-async def dreamxbotz_start():
-    logger.info('\n\nInitializing DreamxBotz')
-    dreamxbotz.loop = asyncio.get_running_loop()
-    await dreamxbotz.start()
-    bot_info = await dreamxbotz.get_me()
-    dreamxbotz.username = bot_info.username
+async def rocksonz_start():
+    logger.info('\n\nInitializing Rocksonz')
+    rocksonz.loop = asyncio.get_running_loop()
+    await rocksonz.start()
+    bot_info = await rocksonz.get_me()
+    rocksonz.username = bot_info.username
     await initialize_clients()
     plugins_names = get_plugins_names()
     if plugins_names:
@@ -82,8 +82,8 @@ async def dreamxbotz_start():
     temp.U_NAME = me.username
     temp.B_NAME = me.first_name
     temp.B_LINK = me.mention
-    dreamxbotz.username = '@' + me.username
-    asyncio.create_task(check_expired_premium(dreamxbotz))
+    rocksonz.username = '@' + me.username
+    asyncio.create_task(check_expired_premium(rocksonz))
     
     logger.info(f"{me.first_name} with Pyrogram v{__version__} (Layer {layer}) started on {me.username}.")
     logger.info(LOG_STR)
@@ -91,7 +91,7 @@ async def dreamxbotz_start():
     today = date.today()
     now = datetime.now(TZ)
     current_time = now.strftime("%I:%M:%S %p")
-    await dreamxbotz.send_message(chat_id=LOG_CHANNEL, text=script.RESTART_TXT.format(temp.B_LINK, today, current_time, TIMEZONE))
+    await rocksonz.send_message(chat_id=LOG_CHANNEL, text=script.RESTART_TXT.format(temp.B_LINK, today, current_time, TIMEZONE))
     app = web.AppRunner(await web_server())
     await app.setup()
     bind_address = "0.0.0.0"
@@ -102,15 +102,15 @@ async def dreamxbotz_start():
         await idle()
     finally:
         await app.cleanup()
-        await dreamxbotz.stop()
+        await rocksonz.stop()
 
 if __name__ == '__main__':
     try:
         logger.info('Service started...')
-        asyncio.run(dreamxbotz_start())
+        asyncio.run(rocksonz_start())
     except FloodWait as e:
         logger.info(f"FloodWait! Sleeping for {e.value} seconds then restarting...")
         time.sleep(e.value)
-        asyncio.run(dreamxbotz_start())
+        asyncio.run(rocksonz_start())
     except KeyboardInterrupt:
         logger.info('Service stopped. Bye.')

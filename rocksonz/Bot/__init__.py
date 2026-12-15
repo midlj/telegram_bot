@@ -52,7 +52,7 @@ class dreamcinezoneXBot(Client):
                 yield message
                 current += 1
       
-dreamxbotz = dreamcinezoneXBot()
+rocksonz = dreamcinezoneXBot()
 
 multi_clients = {}
 work_loads = {}
