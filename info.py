@@ -6,9 +6,10 @@ Defines all environment variables, credentials, database URIs, and operational s
 import os
 import re
 from os import environ, getenv
+from dotenv import load_dotenv
 import pytz
 from Script import script
-
+load_dotenv()
 # Regex pattern for validating Telegram numeric IDs
 id_pattern = re.compile(r'^.\d+$')
 
@@ -28,7 +29,14 @@ def is_enabled(value, default: bool = False) -> bool:
 # 1. BOT CREDENTIALS & SESSION
 # ==============================================================================
 # Telegram API credentials from https://my.telegram.org
-API_ID = int(environ.get('API_ID', ''))
+_api_id = environ.get('API_ID', '').strip()
+try:
+    API_ID = int(_api_id)
+except ValueError as exc:
+    raise ValueError(
+        "API_ID is missing or invalid. Set API_ID to the numeric value from "
+        "https://my.telegram.org in your .env file."
+    ) from exc
 API_HASH = environ.get('API_HASH', '')
 
 # Bot token obtained from @BotFather
@@ -76,18 +84,17 @@ AUTH_USERS = (auth_users + ADMINS) if auth_users else []
 PREMIUM_USER = [int(user) if id_pattern.search(user) else user for user in environ.get('PREMIUM_USER', '').split()]
 
 # Social & Community Links
-GRP_LNK = environ.get('GRP_LNK', 'https://t.me/dreamxbotz')
-OWNER_LNK = environ.get('OWNER_LNK', 'https://t.me/dreamxbotz')
-UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', 'https://t.me/dreamxbotz')
-
+GRP_LNK = environ.get('GRP_LNK', 'https://t.me/+Up3RcH-JlthmYTI1')
+OWNER_LNK = environ.get('OWNER_LNK', 'https://t.me/midl_j')
+UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', 'https://t.me/+Up3RcH-JlthmYTI1')
 
 # ==============================================================================
 # 3. DATABASE CONFIGURATION (MongoDB)
 # ==============================================================================
 # Primary MongoDB Connection URI & Database details
 DATABASE_URI = environ.get('DATABASE_URI', '')
-DATABASE_NAME = environ.get('DATABASE_NAME', 'Cluster0')
-COLLECTION_NAME = environ.get('COLLECTION_NAME', 'dreamcinezone_files')
+DATABASE_NAME = environ.get('DATABASE_NAME', 'techvjclonefilterbot')
+COLLECTION_NAME = environ.get('COLLECTION_NAME', 'dreamcinevjcollectionzone_files')
 
 # Secondary MongoDB for multiple DB load balancing
 MULTIPLE_DB = is_enabled(os.environ.get('MULTIPLE_DB', "False"), False)
@@ -102,8 +109,8 @@ if not MULTIPLE_DB:
 # 4. BOT MEDIA & UI ASSETS
 # ==============================================================================
 # UI Banner & Poster Images
-PICS_URL = (environ.get('PICS_URL', 'https://api.aniwallpaper.workers.dev/random?type=girl')).split()
-PICS = (environ.get('PICS', 'https://graph.org/file/56b5deb73f3b132e2bb73.jpg https://graph.org/file/5303692652d91d52180c2.jpg https://graph.org/file/425b6f46efc7c6d64105f.jpg https://graph.org/file/876867e761c6c7a29855b.jpg')).split()
+PICS_URL = (environ.get('PICS_URL', 'http://avatars.githubusercontent.com/u/144878496?v=4&size=250')).split()
+PICS = (environ.get('PICS', 'http://avatars.githubusercontent.com/u/144878496?v=4&size=250 http://avatars.githubusercontent.com/u/144878496?v=4&size=250 http://avatars.githubusercontent.com/u/144878496?v=4&size=250')).split()
 NOR_IMG = environ.get("NOR_IMG", "https://graph.org/file/e20b5fdaf217252964202.jpg")
 MELCOW_PHOTO = environ.get("MELCOW_PHOTO", "https://graph.org/file/56b5deb73f3b132e2bb73.jpg")
 SPELL_IMG = environ.get("SPELL_IMG", "https://graph.org/file/13702ae26fb05df52667c.jpg")
@@ -180,7 +187,7 @@ BAD_WORDS = {
 # ==============================================================================
 # 6. MOVIE UPDATES & POSTER NOTIFICATIONS
 # ==============================================================================
-MOVIE_UPDATE_NOTIFICATION = is_enabled(environ.get('MOVIE_UPDATE_NOTIFICATION', "False"), False)
+MOVIE_UPDATE_NOTIFICATION = is_enabled(environ.get('MOVIE_UPDATE_NOTIFICATION', "False"), True)
 MOVIE_UPDATE_CHANNEL = int(environ.get('MOVIE_UPDATE_CHANNEL', '-100'))
 DREAMXBOTZ_IMAGE_FETCH = is_enabled(environ.get('DREAMXBOTZ_IMAGE_FETCH', "True"), True)
 LINK_PREVIEW = is_enabled(environ.get('LINK_PREVIEW', "False"), False)
